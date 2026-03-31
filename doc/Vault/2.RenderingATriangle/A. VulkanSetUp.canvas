@@ -1,0 +1,13 @@
+{
+	"nodes":[
+		{"id":"11ab85e9c996a554","type":"text","text":"For using Vulkan we need initialize Vulkan instance and give information about which extensions and validation layers we want to use in our code\n- extensions add more functionality to Vulkan\n- validation layers provide detailed error messages for specific functionality of Vulkan\n\t- (basically are the debugging tool)","x":-560,"y":-360,"width":422,"height":236},
+		{"id":"62cc0669a9a2f38b","type":"text","text":"After initializing a window we need to tell Vulkan which GPU we will use in case computer on which we run program has multiple of them\n- we will enumerate throw all of them and pick one we think is batter based on our chosen metrics\n\nThen we need to:\n- Wrap our physical GPU into logical device\n- Create Swapchain\n- Allocate a Command pool\n- etc...","x":-560,"y":-80,"width":398,"height":376},
+		{"id":"1d3bcfbd099c4f7f","type":"text","text":"Source\nhttps://vulkan-tutorial.com/Drawing_a_triangle/Setup/Base_code","x":-560,"y":-480,"width":535,"height":80},
+		{"id":"41c1daa80955a424","type":"text","text":"Now we can start write our rendering code:\n- First we will initialize RenderPass to specify resources for rendering:\n\t- DepthBuffer\n\t- ColorBuffer\n\t- Dependencies\n- After we will create additional resources to facilitate render loop:\n\t- FrameBuffers\n\t- CommandBuffers\n\t- Fence/Semaphores (synchronization objects)\n- Now we need to create GraphicsPipeline for our purposes and specify:\n\t- Shaders\n\t- Vertex input\n\t- Attributes\n\t- Descriptors\n\t- BlendState\n\t- PushConstants\n\t- etc...","x":-80,"y":-149,"width":585,"height":514},
+		{"id":"715fde94e4934955","type":"text","text":"And after setting up our RenderLoop we can easily create it by using synchronization objects and draw first triangle","x":26,"y":420,"width":373,"height":88}
+	],
+	"edges":[
+		{"id":"687cc4ba753c2ec6","fromNode":"62cc0669a9a2f38b","fromSide":"right","toNode":"41c1daa80955a424","toSide":"left"},
+		{"id":"a29ce36bb166d09f","fromNode":"41c1daa80955a424","fromSide":"bottom","toNode":"715fde94e4934955","toSide":"top"}
+	]
+}

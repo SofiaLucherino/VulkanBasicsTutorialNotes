@@ -1,0 +1,23 @@
+{
+	"nodes":[
+		{"id":"698d8addda3195f9","type":"text","text":"Now we can allocate precise amount of memory to store data about extensions. Let's use std::vector from c++ standard library header \\<vector> for this. Type of our data is \"VkExtensionProperties\"","x":-486,"y":-177,"width":545,"height":88,"color":"4"},
+		{"id":"38c4cb5003076814","type":"text","text":"Now we can call vkEnumerateInstanceExtensionProperties() again and use third variable which is pointer for extenions data","x":-486,"y":-79,"width":508,"height":58,"color":"4"},
+		{"id":"5dec06ae71aacf88","type":"text","text":"```c++\nvkEnumerateInstanceExtensionProperties(nullptr, &extensionCount, extensions.data());\n```","x":59,"y":-77,"width":786,"height":54,"color":"3"},
+		{"id":"a4b1f0669689e86d","type":"text","text":"```c++\nstd::vector<VkExtensionProperties> extensions(extensionCount);\n```","x":80,"y":-160,"width":605,"height":54,"color":"3"},
+		{"id":"e25fb9b383185637","type":"text","text":"So first we will create variable and ask Vulkan to write inside amount of extensions by using function vkEnumerateInstanceExtensionProperties() second variable of which is pointer to integer for writing extensions amount","x":-486,"y":-320,"width":484,"height":118,"color":"4"},
+		{"id":"c97d13571d0b2b1b","type":"text","text":"```c++\nuint32_t extensionCount = 0;\nvkEnumerateInstanceExtensionProperties(nullptr, &extensionCount, nullptr);\n```","x":60,"y":-301,"width":704,"height":80,"color":"3"},
+		{"id":"f17ae6b5d59766e4","type":"text","text":"Now let's read extensionName from each member of array and write it to the console","x":-485,"y":50,"width":371,"height":60,"color":"4"},
+		{"id":"99c7ba4d43785e74","type":"text","text":"```c++\nstd::cout << \"available extensions:\\n\";\n\nfor (const auto& extension : extensions) {\n    std::cout << '\\t' << extension.extensionName << '\\n';\n}\n```","x":-60,"y":1,"width":564,"height":159,"color":"3"},
+		{"id":"74aa470e2cdd9035","type":"text","text":"To retrieve data about extensions we need 2 things:\n- Amount of the extensions\n- Array for their data\n\nBut to create array we need also know amount of extensions to allocate enough memory","x":-820,"y":-560,"width":427,"height":193,"color":"2"},
+		{"id":"f30cd7b96c203fc2","x":-820,"y":140,"width":536,"height":88,"color":"#ffbb00","type":"text","text":"As a challenge, try to create a function that checks if all of the extensions returned by `glfwGetRequiredInstanceExtensions` are included in the supported extensions list"}
+	],
+	"edges":[
+		{"id":"66a8c47f9223f12f","fromNode":"f17ae6b5d59766e4","fromSide":"right","toNode":"99c7ba4d43785e74","toSide":"left"},
+		{"id":"8b3f766ddf4ebe59","fromNode":"38c4cb5003076814","fromSide":"right","toNode":"5dec06ae71aacf88","toSide":"left"},
+		{"id":"a71617af981b3922","fromNode":"698d8addda3195f9","fromSide":"right","toNode":"a4b1f0669689e86d","toSide":"left"},
+		{"id":"a25e15753475e621","fromNode":"e25fb9b383185637","fromSide":"right","toNode":"c97d13571d0b2b1b","toSide":"left"},
+		{"id":"f5761f729f6ca4d3","fromNode":"e25fb9b383185637","fromSide":"left","toNode":"698d8addda3195f9","toSide":"left"},
+		{"id":"65241002bb4abcb0","fromNode":"698d8addda3195f9","fromSide":"left","toNode":"38c4cb5003076814","toSide":"left"},
+		{"id":"74e017cc9cb973f2","fromNode":"38c4cb5003076814","fromSide":"left","toNode":"f17ae6b5d59766e4","toSide":"left"}
+	]
+}

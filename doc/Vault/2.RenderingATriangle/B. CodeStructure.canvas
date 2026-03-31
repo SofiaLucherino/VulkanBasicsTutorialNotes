@@ -1,0 +1,15 @@
+{
+	"nodes":[
+		{"id":"ddda03d80b7399d1","type":"text","text":"Let's define structure of our programs:\n- We will use class GraphicsApplication object of which corresponds to one windowed application\n- Object has 4 methods to use and none data\n\t- Only public method we will use is running application after this object handles it's own behavior\n\t- Rest 3 methods are for:\n\t\t1. Starting Vulkan\n\t\t2. Entering a loop of a program\n\t\t3. Cleaning the memory and everything else\n\t\t- And all of them running one after another\n- After running application it will clean everything so we for example can run new app","x":-325,"y":-174,"width":458,"height":425,"color":"4"},
+		{"id":"0bd9f9d2f453785c","type":"text","text":"\tclass GraphicsApplication {\n\t\tpublic:\n\t\t\tvoid run() {\n\t\t\t\tinitVulkan();\n\t\t\t\tmainLoop();\n\t\t\t\tcleanup();\n\t\t\t\t} \n\t\tprivate:\n\t\t\tvoid initVulkan() {\n\t\t\t} \n\t\t\tvoid mainLoop() {\n\t\t\t\t}\n\t\t\tvoid cleanup() {\n\t\t\t\t}\n\t\t};","x":180,"y":-180,"width":318,"height":436,"color":"3"},
+		{"id":"a6257f957afa0edd","type":"text","text":"Now let's go to entrypoint (main function):\n - Here we will initialize our application with variable name \"oneTriangleApp\"\n - After this we will run app and also trying to catch some errors\n\t - if the program won't work correct we will show the exception's message in error log and return failure value exiting the entrypoint\n\t - If the program will work correct we will return success value and exit the entrypoint","x":-325,"y":280,"width":447,"height":318,"color":"4"},
+		{"id":"0b40bdee0b9f3765","type":"text","text":"\tGraphicsApplication oneTriangleApp;\n\t\n\ttry {\n\t\toneTriangleApp.run(); \n\t} catch (const std::exception& e) {\n\t\tstd::cerr << e.what() << std::endl;\n\t\t return EXIT_FAILURE; \n\t}\n\treturn EXIT_SUCCESS;","x":171,"y":293,"width":416,"height":292,"color":"3"},
+		{"id":"3e1b8b5503dd73f0","type":"text","text":"And don't forget to include necessary headers","x":-325,"y":640,"width":250,"height":60,"color":"4"},
+		{"id":"913c5b9a365c7139","type":"text","text":"\t#include <vulkan/vulkan.h>\n\t\n\t#include <iostream>\n\t#include <stdexcept>\n\t#include <cstdlib>","x":-57,"y":640,"width":310,"height":178,"color":"3"}
+	],
+	"edges":[
+		{"id":"4be77379dfcb26e3","fromNode":"a6257f957afa0edd","fromSide":"right","toNode":"0b40bdee0b9f3765","toSide":"left"},
+		{"id":"35c6aa2cbe1db28e","fromNode":"ddda03d80b7399d1","fromSide":"right","toNode":"0bd9f9d2f453785c","toSide":"left"},
+		{"id":"0cdc8000de9ab4f1","fromNode":"3e1b8b5503dd73f0","fromSide":"bottom","toNode":"913c5b9a365c7139","toSide":"left"}
+	]
+}
